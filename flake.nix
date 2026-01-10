@@ -4,9 +4,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
     flake-utils.url = "github:numtide/flake-utils";
+    xc.url = "github:joerdav/xc";
   };
 
-  outputs = { self, nixpkgs, flake-utils, ... }:
+  outputs = { self, nixpkgs, flake-utils, xc, ... }:
     # This function iterates over x86_64-linux, aarch64-linux, x86_64-darwin, and aarch64-darwin
     flake-utils.lib.eachDefaultSystem (system:
       let
@@ -17,6 +18,7 @@
           buildInputs = [
             pkgs.nodejs
             pkgs.pnpm
+            xc.packages.${system}.xc
           ];
 
           shellHook = ''
